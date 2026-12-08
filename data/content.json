@@ -1,0 +1,173 @@
+{
+  "name": "EsKo",
+  "headline": "AI-native engineer · I direct agents, not keystrokes. Shipping ERP suites, market terminals and quant labs from Jakarta.",
+  "tagline": "Specs, architecture, orchestration and review are my craft. Agents write the code.",
+  "location": "Jakarta, Indonesia",
+  "about": [
+    "Halo! 👋 I'm EsKo, an AI-native engineer based in Jakarta 🇮🇩.",
+    "About 95% of my code is written by AI coding agents that I direct. My work is the spec, the architecture, the orchestration and the review.",
+    "I'm building an enterprise suite on a shared platform for an Indonesian logistics & trading group: four apps, two of them in production.",
+    "Alongside it: a keyboard-first market terminal (public) and a quant research lab for index futures."
+  ],
+  "projects": [
+    {
+      "code": "OPS",
+      "title": "Logistics TMS",
+      "category": "Logistics TMS",
+      "oneLiner": "Fleet & logistics TMS for an Indonesian trucking group",
+      "description": "Dispatch, multi-stop trips with proof of delivery, an offline driver PWA, live GPS, fleet, procurement and billing. Suite app, in production.",
+      "highlights": [
+        "Offline-first driver PWA with safe resend",
+        "Live GPS: geofences, idle time, km checks",
+        "Fields, forms, approvals: no code changes"
+      ],
+      "stack": ["Next.js 16", "PostgreSQL 18", "Drizzle ORM", "Serwist PWA", "MapLibre GL", "Playwright"],
+      "status": "In production",
+      "public": false,
+      "url": null,
+      "figures": [
+        { "label": "Milestones", "value": "20" },
+        { "label": "Releases", "value": "43" },
+        { "label": "Test files", "value": "286" }
+      ]
+    },
+    {
+      "code": "HRIS",
+      "title": "HRIS & Platform Core",
+      "category": "HRIS + platform core",
+      "oneLiner": "Multi-company HRIS and the suite's shared platform core",
+      "description": "Hire to separation, phone attendance with face match, sealed-salary payroll. Its core (auth, scoped roles, approvals, audit, imports) runs the suite.",
+      "highlights": [
+        "Salaries sealed per company, never in dumps",
+        "Phone clock-in with server-side face match",
+        "Payroll matches the reference to the rupiah"
+      ],
+      "stack": ["Next.js 16", "PostgreSQL 18", "Drizzle ORM", "Better Auth", "ONNX Runtime", "Playwright"],
+      "status": "In production",
+      "public": false,
+      "url": null,
+      "figures": [
+        { "label": "Tests", "value": "1,917" },
+        { "label": "E2E journeys", "value": "57" },
+        { "label": "Releases", "value": "16" }
+      ]
+    },
+    {
+      "code": "TRADE",
+      "title": "Trading ERP",
+      "category": "Trading ERP",
+      "oneLiner": "Trading ERP: PO to cash with an exact stock ledger",
+      "description": "Purchasing, moving-average stock ledger, sales with reservation, delivery via an offline driver app, invoicing and receivables. Spec to v1 in 9 days.",
+      "highlights": [
+        "35 agent slices in parallel worktrees",
+        "Report p95 under 400 ms on 5 years of data",
+        "Every requirement ID cited by a test"
+      ],
+      "stack": ["Next.js 16", "PostgreSQL", "Drizzle ORM", "pg-boss", "Dexie", "Playwright"],
+      "status": "v1 built",
+      "public": false,
+      "url": null,
+      "figures": [
+        { "label": "ADRs", "value": "15" },
+        { "label": "Requirement IDs", "value": "~470" },
+        { "label": "Tests passed", "value": "2,632" }
+      ]
+    },
+    {
+      "code": "ITSM",
+      "title": "IT Service Desk",
+      "category": "ITSM & asset register",
+      "oneLiner": "IT service desk and asset register with QR intake",
+      "description": "Staff scan a laptop QR, sign in with a one-time code or use WhatsApp. IT works one ticket queue and one device register. Built on the shared platform.",
+      "highlights": [
+        "131 decisions from 89 grill questions",
+        "Module manifest guarded by a consistency test",
+        "Hardened Docker: read-only, no route out"
+      ],
+      "stack": ["Next.js 16", "PostgreSQL 18", "Drizzle ORM", "pg-boss", "Docker Compose", "Caddy"],
+      "status": "Active",
+      "public": false,
+      "url": null,
+      "figures": [
+        { "label": "Decisions", "value": "131" },
+        { "label": "Tests", "value": "890" },
+        { "label": "E2E journeys", "value": "45" }
+      ]
+    },
+    {
+      "code": "TERM",
+      "title": "Market Terminal",
+      "category": "Market data terminal",
+      "oneLiner": "Keyboard-first multi-asset terminal on free-tier data",
+      "description": "Crypto, US and Indonesian equities, FX. Every value carries its source and age; failing feeds drop out behind a circuit breaker. Set up for agents to build.",
+      "highlights": [
+        "Every value typed with source and staleness",
+        "Provider router, circuit breaker, budget ledger",
+        "7 subagents, 6 hooks, daily health bot"
+      ],
+      "stack": ["TypeScript", "Next.js 15", "React 19", "Turborepo", "Vitest", "GitHub Actions"],
+      "status": "Foundations shipped",
+      "public": true,
+      "url": "https://github.com/EsKoling/fin-terminal",
+      "figures": [
+        { "label": "Invariants", "value": "10" },
+        { "label": "Subagents", "value": "7" },
+        { "label": "Sources probed daily", "value": "9" }
+      ]
+    },
+    {
+      "code": "QUANT",
+      "title": "Quant Research Lab",
+      "category": "Quant research",
+      "oneLiner": "Index-futures lab: walk-forward and overfitting gates",
+      "description": "Backtests intraday ES/NQ strategies with honest costs, then walk-forward, bootstrap, Deflated Sharpe and PBO gates. Signals only, never places orders.",
+      "highlights": [
+        "99.6% parity with a reference engine",
+        "Pine indicators match Python on 60/60 days",
+        "Every backtest in an append-only ledger"
+      ],
+      "stack": ["Python 3.13", "NautilusTrader", "pandas", "FastAPI", "pytest", "Pine Script"],
+      "status": "v1 built",
+      "public": false,
+      "url": null,
+      "figures": [
+        { "label": "Backtests logged", "value": "322" },
+        { "label": "PBO splits", "value": "12,870" },
+        { "label": "Engine parity", "value": "99.6%" }
+      ]
+    }
+  ],
+  "build": {
+    "stages": [
+      { "key": "grill", "label": "Grill / Spec", "detail": "Agents question me until the spec has no gaps", "figure": "89 questions, 6 rounds" },
+      { "key": "prd", "label": "PRD + ADRs", "detail": "Requirement IDs; hard-to-reverse calls on record", "figure": "15 ADRs, 243 decisions" },
+      { "key": "milestones", "label": "Milestones", "detail": "Small slices, each verified, logged and tagged", "figure": "39 milestones" },
+      { "key": "build", "label": "Agent build", "detail": "Parallel builders in worktrees, model tiered by risk", "figure": "952 test files" },
+      { "key": "review", "label": "Security & code-review agents", "detail": "Findings checked against the code, then fixed", "figure": "Every suite milestone" },
+      { "key": "ship", "label": "Ship", "detail": "CI green, migration rehearsal, tagged release", "figure": "60 releases, 2 in prod" }
+    ]
+  },
+  "stacks": {
+    "agent": ["Claude Code", "T3 Code", "ChatGPT", "Antigravity", "Hermes", "n8n", "Grok", "DeepSeek", "MCP + skills"],
+    "ship": {
+      "Frontend": ["Next.js", "React 19", "TypeScript", "Tailwind CSS 4", "shadcn/ui + Radix", "next-intl", "MapLibre GL", "PWA + Dexie"],
+      "Backend & Data": ["PostgreSQL 18", "Drizzle ORM", "Better Auth (2FA)", "pg-boss", "Zod", "S3 storage", "ExcelJS", "DOCX to PDF"],
+      "Infra & Testing": ["Docker Compose", "GitHub Actions", "Caddy", "Turborepo", "Vitest", "PGlite", "Playwright"],
+      "Quant & Python": ["Python 3.13", "uv", "NautilusTrader", "pandas", "FastAPI", "pytest", "Pine Script", "ECharts"]
+    }
+  },
+  "desk": [
+    { "key": "STATUS", "value": "open to work", "status": true },
+    { "key": "ENGAGE", "value": "projects · roles" },
+    { "key": "WHERE", "value": "remote · UTC+7" },
+    { "key": "LANG", "value": "English · Bahasa" },
+    { "key": "FOCUS", "value": "ERP · Fintech · Quant" }
+  ],
+  "contact": {
+    "email": "abrahamdevaldi@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/abraham-devaldi/",
+    "status": "Open to projects & roles",
+    "availableFor": ["AI-native product builds", "ERP / internal tools", "Engineering roles, remote"],
+    "note": "Jakarta · UTC+7"
+  }
+}

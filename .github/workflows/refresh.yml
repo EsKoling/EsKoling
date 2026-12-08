@@ -1,0 +1,100 @@
+name: refresh profile
+
+on:
+  schedule:
+    - cron: '7 23 * * *' # 23:07 UTC = 06:07 WIB (off the top of the hour, where schedules are often delayed)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'data/content.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+      PROFILE_REPOS: ${{ secrets.PROFILE_REPOS }}
+      # JSON array of client / vendor / personal terms that must never be published.
+      PROFILE_DENYLIST: ${{ secrets.PROFILE_DENYLIST }}
+      PROFILE_LOGIN: EsKoling
+    steps:
+      - name: Check secrets
+        run: |
+          missing=0
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error title=Missing secret::PROFILE_TOKEN is not set. Add a token that can read the private project repos (Settings > Secrets and variables > Actions)."
+            missing=1
+          fi
+          if [ -z "$PROFILE_REPOS" ]; then
+            echo "::error title=Missing secret::PROFILE_REPOS is not set. Add the JSON map of project codes to repo names, e.g. {\"TERM\":\"fin-terminal\"}."
+            missing=1
+          elif ! printf '%s' "$PROFILE_REPOS" | node -e 'const m = JSON.parse(require("fs").readFileSync(0, "utf8")); if (!m || typeof m !== "object" || Array.isArray(m)) process.exit(1)' 2>/dev/null; then
+            echo "::error title=Bad secret::PROFILE_REPOS is not a JSON object."
+            missing=1
+          fi
+          if [ -z "$PROFILE_DENYLIST" ]; then
+            echo "::error title=Missing secret::PROFILE_DENYLIST is not set. Add the same JSON array as .local/denylist.json so the privacy check runs in CI."
+            missing=1
+          elif ! printf '%s' "$PROFILE_DENYLIST" | node -e 'const a = JSON.parse(require("fs").readFileSync(0, "utf8")); if (!Array.isArray(a) || !a.length) process.exit(1)' 2>/dev/null; then
+            echo "::error title=Bad secret::PROFILE_DENYLIST is not a non-empty JSON array."
+            missing=1
+          fi
+          exit $missing
+
+      # GitHub masks each secret only as a whole string. Register every repo name and denied
+      # term separately so no later step can print one into this public log.
+      - name: Mask private names
+        run: |
+          node -e '
+            const repos = Object.values(JSON.parse(process.env.PROFILE_REPOS));
+            const deny = JSON.parse(process.env.PROFILE_DENYLIST);
+            const out = new Set();
+            for (const r of repos) { out.add(String(r)); out.add(String(r).split("/").pop()); }
+            for (const d of deny) out.add(String(d));
+            for (const v of out) if (v.length >= 3) console.log("::add-mask::" + v);
+          '
+
+      # Always build on the newest default branch, not the triggering SHA, so the push below
+      # is a fast-forward even when the run was queued behind another one.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Fetch data and render SVGs
+        run: node scripts/generate.mjs
+
+      - name: Privacy check
+        run: node scripts/check-privacy.mjs
+
+      - name: Commit changes
+        run: |
+          git add data/stats.json assets/
+          if git diff --cached --quiet -- data/stats.json assets/; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: refresh profile stats and assets ($(TZ=Asia/Jakarta date +'%d %b %Y %H:%M WIB'))"
+          branch='${{ github.event.repository.default_branch }}'
+          # stats and assets are fully generated, so on a race the fresh bot commit wins
+          # (during a rebase "theirs" is the commit being replayed, i.e. ours)
+          for i in 1 2 3; do
+            git push origin "HEAD:$branch" && exit 0
+            git pull --rebase -X theirs origin "$branch" || exit 1
+          done
+          exit 1
